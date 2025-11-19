@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -32,6 +33,11 @@ func execute(command string) bool {
 	} else if command == "exit 1\n" {
 		//fmt.Println("Exit with status 1 (failure)")
 		return true
+	} else if strings.HasPrefix(command, "echo ") {
+		text := strings.TrimPrefix(command, "echo ")
+		text = strings.TrimSpace(text)
+		fmt.Println(text)
+		return false
 	} else {
 		fmt.Println(command[:len(command)-1] + ": command not found")
 		return false
