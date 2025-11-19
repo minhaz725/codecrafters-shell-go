@@ -27,10 +27,10 @@ func read_input() string {
 
 func execute(command string) bool {
 	if command == "exit 0\n" {
-		fmt.Println("Exit with status 0 (success)")
+		//fmt.Println("Exit with status 0 (success)")
 		return true
 	} else if command == "exit 1\n" {
-		fmt.Println("Exit with status 1 (failure)")
+		//fmt.Println("Exit with status 1 (failure)")
 		return true
 	} else {
 		fmt.Println(command[:len(command)-1] + ": command not found")
