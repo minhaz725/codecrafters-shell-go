@@ -9,7 +9,10 @@ import (
 func main() {
 	for {
 		command := read_input()
-		execute(command)
+		terminate := execute(command)
+		if terminate {
+			break
+		}
 	}
 }
 
@@ -22,15 +25,16 @@ func read_input() string {
 	return command
 }
 
-func execute(command string) {
+func execute(command string) bool {
 	if command == "exit 0\n" {
 		fmt.Println("Exit with status 0 (success)")
-		return
+		return true
 	} else if command == "exit 1\n" {
 		fmt.Println("Exit with status 1 (failure)")
-		return
+		return true
 	} else {
 		fmt.Println(command[:len(command)-1] + ": command not found")
+		return false
 	}
 }
 
